@@ -227,7 +227,6 @@ namespace Repetitionless.Editor.CustomWindows
             if (_showUpdateMessage) {
                 EditorGUILayout.HelpBox($"An update is available for Repetitionless (v{RepetitionlessPackageInfo.Info.version} > {_remoteVersion}). Click the button at the bottom of the window to update", MessageType.Info);
                 GUILayout.Space(10);
-
             }
 
             float buttonMinWidth = position.width / 2 - 15;

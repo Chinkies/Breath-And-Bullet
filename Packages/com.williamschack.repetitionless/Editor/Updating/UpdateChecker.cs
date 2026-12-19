@@ -20,13 +20,13 @@ namespace Repetitionless.Editor.Updating
         private struct GithubTagResponse
         {
             // Only name is needed
-            public string Name;
+            public string name;
         }
 
         [Serializable]
         private struct GithubTagResponseArray
         {
-            public GithubTagResponse[] Items;
+            public GithubTagResponse[] items;
         }
 
         private static HttpClient _client = new HttpClient();
@@ -60,16 +60,20 @@ namespace Repetitionless.Editor.Updating
             // JSONUtility cannot read root json arrays, put the array in an object
             string wrappedJson = $"{{\"items\":{getContentTask.Result}}}";
             GithubTagResponseArray responseJson = JsonUtility.FromJson<GithubTagResponseArray>(wrappedJson);
-            if (responseJson.Items == null || responseJson.Items.Length == 0)
+            if (responseJson.items == null || responseJson.items.Length == 0)
                 return "";
 
-            _versionCache = responseJson.Items[0].Name;
+            _versionCache = responseJson.items[0].name;
             return _versionCache;
         }
 
         public static bool UpdateAvailable(string version)
         {
-            return version != GetLatestVersion();
+            string latestVersion = GetLatestVersion();
+            if (latestVersion == "")
+                return false;
+
+            return version != latestVersion;
         }
     }
 }
