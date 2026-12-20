@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5305489579544947545}
   - component: {fileID: 7945499695986565011}
   - component: {fileID: 4237382132855929552}
+  - component: {fileID: 7266129005863553738}
   m_Layer: 0
   m_Name: Rock_Small_5
   m_TagString: Untagged
@@ -62,6 +63,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -83,9 +86,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!64 &4237382132855929552
 MeshCollider:
@@ -104,8 +109,28 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -4803777696126789542, guid: 53617b5d1591f4947b5d9a8fe2f63f5c, type: 3}
+--- !u!205 &7266129005863553738
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8450135607298981446}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: -0.0007209629, y: 0.017939895, z: 0.0038321465}
+  m_Size: 0.26767367
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.025
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7945499695986565011}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0

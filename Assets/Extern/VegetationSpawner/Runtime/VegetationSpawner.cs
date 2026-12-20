@@ -15,6 +15,7 @@ namespace sc.terrain.vegetationspawner
         public static VegetationSpawner Current;
         
         //Cannot be serialized, but is rebuilt when required
+        [NonSerialized]
         public Dictionary<Terrain, Cell[,]> terrainCells = new Dictionary<Terrain, Cell[,]>();
         //This is used for the height range slider
         public Vector2 terrainMinMaxHeight = new Vector2(-100, 2000f);

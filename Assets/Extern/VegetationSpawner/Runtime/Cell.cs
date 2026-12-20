@@ -12,6 +12,7 @@ namespace sc.terrain.vegetationspawner
     public class Cell
     {
         public Bounds bounds;
+        [NonSerialized]
         public Cell[,] subCells;
 
         public void Subdivide(int divisions)

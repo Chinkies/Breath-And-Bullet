@@ -7,7 +7,6 @@
     "com.unity.learn.iet-framework": "6.0.7",
     "com.unity.multiplayer.center": "2.0.1",
     "com.unity.postprocessing": "3.5.4",
-    "com.unity.render-pipelines.high-definition": "17.6.0",
     "com.unity.render-pipelines.universal": "17.6.0",
     "com.unity.shadergraph": "17.6.0",
     "com.unity.splines": "2.9.2",
@@ -59,6 +58,7 @@
     "com.unity.modules.vehicles": "1.0.0",
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
+    "com.unity.modules.xr": "1.0.0",
+    "com.unity.pipeline": "1.2.0"
   }
 }
