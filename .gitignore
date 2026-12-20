@@ -15,6 +15,10 @@
 /[Uu]ser[Ss]ettings/
 *.log
 
+Assets/Extern/FlipGameDev/Terrain&GrassPack/Terrain_Settings/Data/Demo.asset
+Assets/Extern/FlipGameDev/Terrain&GrassPack/Demo/
+Assets/Extern/Holotna/Mountain/Scenes/Demo.unity
+
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
 *.blend1.meta
