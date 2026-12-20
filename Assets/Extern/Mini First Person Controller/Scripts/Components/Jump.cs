@@ -23,6 +23,10 @@ public class Jump : MonoBehaviour
 
     void LateUpdate()
     {
+        var fpm = GetComponent<FirstPersonMovement>();
+        if (fpm != null && fpm.allowVerticalMovement && fpm.flyMode)
+            return;
+
         Keyboard keyboard = Keyboard.current;
         bool jumpPressed = keyboard != null && keyboard.spaceKey.wasPressedThisFrame;
 
