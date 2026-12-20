@@ -6,43 +6,45 @@ Shader "BreathAndBullet/URP/Water"
         [Normal] _NormalMap ("Water Normal Map", 2D) = "bump" {}
         _NoiseMap ("Water Noise / Foam Map", 2D) = "gray" {}
 
-        [Header(Colors)]
-        _ShallowColor ("Shallow Water Color", Color) = (0.11, 0.45, 0.49, 0.64)
-        _DeepColor ("Deep Water Color", Color) = (0.03, 0.20, 0.29, 0.85)
+        [Header(Colors (Keep Identical on Lake and River))]
+        _ShallowColor ("Shallow Water Color", Color) = (0.11, 0.45, 0.49, 0.66)
+        _DeepColor ("Deep Water Color", Color) = (0.03, 0.20, 0.29, 0.86)
         _FresnelColor ("Sky Reflection / Fresnel Color", Color) = (0.56, 0.79, 0.91, 1.0)
         _FresnelPower ("Fresnel Power", Range(0.5, 8.0)) = 3.2
-        _FresnelStrength ("Fresnel Strength", Range(0.0, 1.0)) = 0.52
+        _FresnelStrength ("Fresnel Strength", Range(0.0, 1.0)) = 0.50
 
         [Header(World Ripples and Waves)]
         _NormalTilingA ("Ripple Tiling A (World)", Float) = 0.045
         _NormalTilingB ("Ripple Tiling B (World)", Float) = 0.082
-        _WaveSpeed ("World Ripple Speed", Float) = 0.035
-        _NormalStrength ("Ripple Normal Strength", Range(0.0, 2.0)) = 0.65
+        _WaveSpeed ("World Ripple Speed", Float) = 0.032
+        _NormalStrength ("Ripple Normal Strength", Range(0.0, 2.0)) = 0.95
         _VertexWaveAmp ("Vertex Wave Amplitude", Range(0.0, 0.25)) = 0.02
         _VertexWaveFreq ("Vertex Wave Frequency", Float) = 0.16
 
         [Header(Lighting)]
         _SpecularColor ("Sun Specular Color", Color) = (1.0, 0.96, 0.86, 1.0)
         _Smoothness ("Smoothness", Range(8.0, 256.0)) = 128.0
-        _SpecularIntensity ("Specular Intensity", Range(0.0, 3.0)) = 1.4
+        _SpecularIntensity ("Specular Intensity", Range(0.0, 3.0)) = 1.45
 
-        [Header(River Spline Flow)]
+        [Header(River Spline Flow and Foam)]
         [Toggle(_USE_SPLINE_FLOW)] _UseSplineFlow ("Use Spline Flow (River)", Float) = 0
-        _FlowSpeed ("River Flow Speed (m/s)", Float) = 2.4
-        _FlowTilingU ("River Normal Tiling U", Float) = 1.6
-        _FlowTilingV ("River Normal Tiling V (per meter)", Float) = 0.065
-        _FlowFadeStart ("Mouth Flow Fade Start (V meters)", Float) = 530.0
-        _FlowFadeEnd ("Mouth Flow Fade End (V meters)", Float) = 580.0
-        _RiverFoamColor ("River Streak / Bank Foam Color", Color) = (0.86, 0.94, 0.97, 1.0)
-        _RiverStreakStrength ("River Foam Streaks", Range(0.0, 1.0)) = 0.28
-        _RiverBankFoam ("River Bank Edge Foam", Range(0.0, 1.0)) = 0.25
-        _RiverBankWidth ("River Bank Foam Width", Range(0.02, 0.35)) = 0.10
+        _FlowSpeed ("River Flow Speed (m/s)", Float) = 2.6
+        _FlowTilingU ("River Normal Tiling U", Float) = 1.2
+        _FlowTilingV ("River Normal Tiling V (per meter)", Float) = 0.075
+        _FlowFadeStart ("Mouth Flow Fade Start (V meters)", Float) = 515.0
+        _FlowFadeEnd ("Mouth Flow Fade End (V meters)", Float) = 560.0
+        _RiverFoamColor ("River Foam Color", Color) = (0.90, 0.96, 0.99, 1.0)
+        _RiverStreakStrength ("River Foam Streaks Strength", Range(0.0, 1.0)) = 0.55
+        _RiverStreakThreshold ("River Foam Streaks Cutoff", Range(0.2, 0.85)) = 0.54
+        _RiverBankFoam ("River Bank Foam Strength", Range(0.0, 1.0)) = 0.65
+        _RiverBankOffset ("River Bank Shoreline Inset (UV)", Range(0.0, 0.40)) = 0.13
+        _RiverBankWidth ("River Bank Foam Width (UV)", Range(0.02, 0.30)) = 0.09
 
         [Header(Depth Fade and Shore Foam (Phase 6 Option 2))]
         [Toggle(_USE_DEPTH_FADE)] _UseDepthFade ("Enable Scene Depth Fade (Requires URP DepthTexture)", Float) = 0
         _DepthMaxDistance ("Depth Max Distance", Range(0.2, 20.0)) = 4.0
         _ShoreFoamDistance ("Shore Foam Distance", Range(0.05, 3.0)) = 0.85
-        _ShoreFoamIntensity ("Shore Foam Intensity", Range(0.0, 1.0)) = 0.65
+        _ShoreFoamIntensity ("Shore Foam Intensity", Range(0.0, 1.0)) = 0.70
 
         [Header(Overlap Prevention)]
         [IntRange] _StencilRef ("Stencil Ref (Write Once)", Range(0, 255)) = 42
@@ -121,8 +123,10 @@ Shader "BreathAndBullet/URP/Water"
                 float _FlowFadeEnd;
                 half4 _RiverFoamColor;
                 half _RiverStreakStrength;
+                half _RiverStreakThreshold;
                 half _RiverBankFoam;
-                half _RiverBankWidth;
+                float _RiverBankOffset;
+                float _RiverBankWidth;
 
                 float _DepthMaxDistance;
                 float _ShoreFoamDistance;
@@ -201,14 +205,14 @@ Shader "BreathAndBullet/URP/Water"
                 float2 worldUV_B = input.positionWS.xz * _NormalTilingB + float2(-t * _WaveSpeed * 0.78, t * _WaveSpeed * 0.91);
                 half3 worldRipple = SampleDualNormal(worldUV_A, worldUV_B, _NormalStrength);
 
-                // Subtle large-scale organic color variation on the lake (no regular stripes)
+                // Subtle large-scale organic color variation on the lake
                 half lakeNoise = SAMPLE_TEXTURE2D(_NoiseMap, sampler_NoiseMap, input.positionWS.xz * 0.018 + float2(t * 0.008, -t * 0.006)).r;
 
                 half3 rippleN = worldRipple;
                 half extraFoam = 0.0h;
 
                 #ifdef _USE_SPLINE_FLOW
-                    // Smoothly calm river flow down into lake ripples approaching the mouth
+                    // Smoothly calm river flow & foam down to 0 before entering the lake
                     float flowMask = 1.0 - smoothstep(_FlowFadeStart, _FlowFadeEnd, input.uv.y);
 
                     // Downstream scrolling normal layers along spline UVs (V increases downstream in meters)
@@ -217,22 +221,27 @@ Shader "BreathAndBullet/URP/Water"
                     half3 riverRipple = SampleDualNormal(flowUV_A, flowUV_B, _NormalStrength * 1.15h);
                     rippleN = normalize(lerp(worldRipple, riverRipple, flowMask));
 
-                    // Organic stretched current streaks using seamless NoiseMap (no blobby circles)
-                    float2 streakUV_A = float2(input.uv.x * 2.2, input.uv.y * 0.032 - t * _FlowSpeed * 0.032);
-                    float2 streakUV_B = float2(input.uv.x * 3.7 + 0.5, input.uv.y * 0.055 - t * _FlowSpeed * 0.044);
+                    // Crisp organic downstream whitewater streaks (lacy wisps, clearly visible at mid-range values)
+                    float2 streakUV_A = float2(input.uv.x * 3.0, input.uv.y * 0.032 - t * _FlowSpeed * 0.032);
+                    float2 streakUV_B = float2(input.uv.x * 5.2 + 0.43, input.uv.y * 0.062 - t * _FlowSpeed * 0.048);
                     half n1 = SAMPLE_TEXTURE2D(_NoiseMap, sampler_NoiseMap, streakUV_A).r;
                     half n2 = SAMPLE_TEXTURE2D(_NoiseMap, sampler_NoiseMap, streakUV_B).r;
-                    half streaks = smoothstep(0.36h, 0.72h, n1 * n2 * 1.45h) * _RiverStreakStrength;
+                    half streakSignal = n1 * n2 * 2.1h;
+                    half streaks = smoothstep(_RiverStreakThreshold, _RiverStreakThreshold + 0.30h, streakSignal) * _RiverStreakStrength;
 
-                    // Soft organic bank foam along edges of spline (UV.x near 0 or 1)
+                    // Lacy, broken-up organic shoreline foam hugging the visible bank (no solid white stripe)
                     float edgeDist = min(input.uv.x, 1.0 - input.uv.x);
-                    half bankMask = 1.0h - smoothstep(0.0h, _RiverBankWidth + (n1 - 0.5h) * 0.06h, edgeDist);
-                    half bankFoam = bankMask * smoothstep(0.28h, 0.68h, n2) * _RiverBankFoam;
+                    float wavyOffset = _RiverBankOffset + (n1 - 0.5h) * 0.045;
+                    float bankCoord = max(0.0, edgeDist - wavyOffset);
+                    float noisyWidth = _RiverBankWidth * (0.45 + n1 * 0.95);
+                    half bankEnvelope = 1.0h - smoothstep(0.0, max(noisyWidth, 0.005), bankCoord);
+                    half frothPattern = smoothstep(0.30h, 0.72h, n2 * 0.65h + n1 * 0.35h);
+                    half bankFoam = bankEnvelope * frothPattern * _RiverBankFoam;
 
                     extraFoam = saturate(streaks + bankFoam) * flowMask;
                 #endif
 
-                // Perturb world normal using ripple XY (flat/sloped water surface)
+                // Perturb world normal using ripple XY
                 float3 baseN = normalize(input.normalWS);
                 float3 N = normalize(float3(
                     baseN.x + rippleN.x,
@@ -252,7 +261,7 @@ Shader "BreathAndBullet/URP/Water"
                     depthFactor = saturate(waterDepth / max(_DepthMaxDistance, 0.01));
 
                     half shoreEdge = 1.0h - smoothstep(0.0h, _ShoreFoamDistance, waterDepth);
-                    shoreFoam = shoreEdge * smoothstep(0.32h, 0.72h, lakeNoise + 0.2h) * _ShoreFoamIntensity;
+                    shoreFoam = shoreEdge * smoothstep(0.28h, 0.68h, lakeNoise + 0.22h) * _ShoreFoamIntensity;
                 #endif
 
                 half4 waterCol = lerp(_ShallowColor, _DeepColor, depthFactor);
@@ -276,7 +285,7 @@ Shader "BreathAndBullet/URP/Water"
                 half totalFoam = saturate(extraFoam + shoreFoam);
                 litColor = lerp(litColor, _RiverFoamColor.rgb, totalFoam);
 
-                half finalAlpha = saturate(waterCol.a + fresnel * 0.25h + totalFoam * 0.35h + spec * 0.25h);
+                half finalAlpha = saturate(waterCol.a + fresnel * 0.25h + totalFoam * 0.40h + spec * 0.25h);
                 litColor = MixFog(litColor, input.fogFactor);
 
                 return half4(litColor, finalAlpha);
