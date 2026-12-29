@@ -20,6 +20,18 @@ public class FirstPersonLook : MonoBehaviour
         }
     }
 
+    void Awake()
+    {
+        if (character == null)
+        {
+            FirstPersonMovement movement = GetComponentInParent<FirstPersonMovement>();
+            if (movement != null)
+            {
+                character = movement.transform;
+            }
+        }
+    }
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -40,8 +52,15 @@ public class FirstPersonLook : MonoBehaviour
         velocity += frameVelocity;
         velocity.y = Mathf.Clamp(velocity.y, -90f, 90f);
 
-        // Rotate camera up-down and controller left-right from velocity.
-        transform.localRotation = Quaternion.AngleAxis(-velocity.y, Vector3.right);
-        character.localRotation = Quaternion.AngleAxis(velocity.x, Vector3.up);
+        // Rotate camera up-down (X) and character left-right (Y).
+        if (transform != character)
+        {
+            transform.localRotation = Quaternion.AngleAxis(-velocity.y, Vector3.right);
+            character.localRotation = Quaternion.AngleAxis(velocity.x, Vector3.up);
+        }
+        else
+        {
+            transform.localRotation = Quaternion.Euler(-velocity.y, velocity.x, 0f);
+        }
     }
 }

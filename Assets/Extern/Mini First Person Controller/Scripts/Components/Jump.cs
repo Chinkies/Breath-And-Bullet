@@ -19,14 +19,14 @@ public class Jump : MonoBehaviour
     void Awake()
     {
         rigidbody = GetComponent<Rigidbody>();
+        if (groundCheck == null)
+        {
+            groundCheck = GetComponentInChildren<GroundCheck>();
+        }
     }
 
     void LateUpdate()
     {
-        var fpm = GetComponent<FirstPersonMovement>();
-        if (fpm != null && fpm.allowVerticalMovement && fpm.flyMode)
-            return;
-
         Keyboard keyboard = Keyboard.current;
         bool jumpPressed = keyboard != null && keyboard.spaceKey.wasPressedThisFrame;
 

@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 185964a0074cb4a4580896fec7ea3e6f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _USE_DEPTH_FADE
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -33,7 +34,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthMaxDistance: 4
+    - _DepthMaxDistance: 3.6
     - _FlowFadeEnd: 575
     - _FlowFadeStart: 530
     - _FlowScaleU: 6
@@ -51,12 +52,12 @@ Material:
     - _RiverBankWidth: 0.12
     - _RiverStreakStrength: 0.22
     - _RiverStreakThreshold: 0.54
-    - _ShoreFoamDistance: 0.75
-    - _ShoreFoamIntensity: 0.65
+    - _ShoreFoamDistance: 0.72
+    - _ShoreFoamIntensity: 0.58
     - _Smoothness: 128
     - _SpecularIntensity: 1.45
     - _StencilRef: 42
-    - _UseDepthFade: 0
+    - _UseDepthFade: 1
     - _UseSplineFlow: 0
     - _VertexWaveAmp: 0.02
     - _VertexWaveFreq: 0.16

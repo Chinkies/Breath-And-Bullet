@@ -23,8 +23,20 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _ClassicTex:
+        m_Texture: {fileID: 2800000, guid: c2c41b39d91c90f4f88eaba64dc60d7d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _GrassTex:
         m_Texture: {fileID: 2800000, guid: 74d0ae1c37b80294e8be7a29dffe8caf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MeadowTex:
+        m_Texture: {fileID: 2800000, guid: 74d0ae1c37b80294e8be7a29dffe8caf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PineTex:
+        m_Texture: {fileID: 2800000, guid: 1999159a87dba4f48920185615845ce3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RockTex:
@@ -37,15 +49,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FarTiling: 0.042
+    - _NearTiling: 0.22
     - _ShoreHeight: 2.8
-    - _Tiling: 0.045
+    - _Tiling: 0.055
     - _WaterLevel: 2.9
     m_Colors:
+    - _CanopyDarkTint: {r: 0.76, g: 0.86, b: 0.72, a: 1}
+    - _ClassicHillTint: {r: 0.92, g: 0.96, b: 0.84, a: 1}
+    - _ClassicTint: {r: 1.05, g: 1.15, b: 0.52, a: 1}
     - _ForestDarkTint: {r: 0.26, g: 0.42, b: 0.24, a: 1}
     - _ForestTint: {r: 0.42, g: 0.56, b: 0.3, a: 1}
     - _GrassTint: {r: 0.84, g: 0.94, b: 0.62, a: 1}
-    - _PeakTint: {r: 0.8, g: 0.83, b: 0.86, a: 1}
+    - _PeakTint: {r: 0.82, g: 0.85, b: 0.88, a: 1}
+    - _PineHillTint: {r: 0.7, g: 0.82, b: 0.66, a: 1}
+    - _PineTint: {r: 0.84, g: 0.96, b: 0.72, a: 1}
     - _RockTint: {r: 0.6, g: 0.62, b: 0.65, a: 1}
-    - _ShoreTint: {r: 0.8, g: 0.72, b: 0.56, a: 1}
+    - _ShoreTint: {r: 0.82, g: 0.74, b: 0.58, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

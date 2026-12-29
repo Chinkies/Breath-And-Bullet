@@ -12,6 +12,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _USE_DEPTH_FADE
   - _USE_SPLINE_FLOW
   m_InvalidKeywords: []
   m_LightmapFlags: 4
@@ -34,9 +35,9 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _DepthMaxDistance: 4
-    - _FlowFadeEnd: 566.6691
-    - _FlowFadeStart: 520.6691
+    - _DepthMaxDistance: 3
+    - _FlowFadeEnd: 788.95197
+    - _FlowFadeStart: 742.95197
     - _FlowScaleU: 6.5
     - _FlowScaleV: 0.24
     - _FlowSpeed: 2.6
@@ -52,12 +53,12 @@ Material:
     - _RiverBankWidth: 0.11
     - _RiverStreakStrength: 0.52
     - _RiverStreakThreshold: 0.58
-    - _ShoreFoamDistance: 0.75
-    - _ShoreFoamIntensity: 0.65
+    - _ShoreFoamDistance: 0.55
+    - _ShoreFoamIntensity: 0.35
     - _Smoothness: 128
     - _SpecularIntensity: 1.45
     - _StencilRef: 42
-    - _UseDepthFade: 0
+    - _UseDepthFade: 1
     - _UseSplineFlow: 1
     - _VertexWaveAmp: 0.02
     - _VertexWaveFreq: 0.16

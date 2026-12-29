@@ -8,18 +8,18 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: UNS_Grass
-  m_Shader: {fileID: -6465566751694194690, guid: ca0f509d89f3ecd49b11f7d228ef6c5f, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9b1ff2c23315305448fd3b1d33beab7c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _USE_TEXTURE
+  m_InvalidKeywords:
   - _ALPHATEST_ON
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: TransparentCutout
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -109,12 +109,15 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
-    - _Cutoff: 0.301
+    - _Cutoff: 0.38
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 0
+    - _FadeEnd: 146
+    - _FadeSinkHeight: 0.85
+    - _FadeStart: 85
     - _GlossMapScale: 1
     - _Glossiness: 0
     - _GlossyReflections: 1
@@ -135,8 +138,12 @@ Material:
     - _Strength: 1
     - _Surface: 0
     - _UVSec: 0
+    - _UseTexture: 1
     - _Wiggle_Speed: 1
     - _Wiggle_Strength: 0.1
+    - _WindFreq: 0.42
+    - _WindSpeed: 1.6
+    - _WindStrength: 0.14
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZTest: 4
@@ -145,9 +152,13 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.52, g: 0.62, b: 0.2, a: 1}
     - _Bend_Direction: {r: 2, g: 2, b: 0, a: 0}
+    - _BottomColor: {r: 0.30999997, g: 0.58, b: 0.04, a: 1}
     - _Color: {r: 0.52, g: 0.62, b: 0.19999996, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _TintColor: {r: 0.42, g: 0.56, b: 0.14, a: 1}
+    - _TopColor: {r: 0.69, g: 0.74, b: 0.11999995, a: 1}
+    - _WindDirection: {r: 1, g: 0, b: 0.6, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &4326203007478127404
